@@ -1,28 +1,28 @@
 # menairos-demo-h1 — hitos
 
-> **Estado:** borrador (2026-12-14). Un `##` por hito, con sus cuatro `###` fijos.
+> **Estado:** v1 (2026-12-14). Datos sintéticos de la demo del hito 1 de Menairos.
 
 ## Vista general
 
-<!-- Los hitos en orden, con su objetivo en una línea. -->
+1. **Hito 1 — Utilidades de texto y números:** las cuatro funciones del mini-hito.
 
-## Hito 1 — Primer hito
+## Hito 1 — Utilidades de texto y números
 
 ### Objetivo
 
-<!-- Qué se puede hacer cuando el hito termina. -->
+Que las cuatro funciones lleguen a `main` por el modo automático.
 
 ### Contenido
 
-<!-- Los bloques de trabajo del hito, de mayor a menor. -->
+Un saludo, la validación de un código de acceso, un redondeo y un resumen de números.
 
 ### Criterios de salida
 
-<!-- Las condiciones que tienen que cumplirse para cerrar el hito. -->
+- Las cuatro tareas fusionadas y la validación funcional ejecutada.
 
 ### Demo funcional
 
-<!--
-Lo que se enseña al cerrar, paso a paso. Cada paso empieza por ✅ si lo comprueba el agente
-antes o por 👁 si lo juzga una persona.
--->
+1. ✅ El saludo funciona — `uv run pytest tests/test_saludo.py`
+2. ✅ El código de acceso se valida — `uv run pytest tests/test_codigo.py`
+3. ✅ El redondeo sigue la decisión de Pedro — `uv run pytest tests/test_redondeo.py`
+4. ✅ Los valores se cuentan por clave — `uv run pytest aceptacion/test_agrupar.py`

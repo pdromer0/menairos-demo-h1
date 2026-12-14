@@ -1,27 +1,35 @@
 # Lo escribe «menairos spec»: no se edita a mano.
 version = 1
-fase_actual = 1
+fase_actual = 9
 
 [fase.1]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 1 de la semilla."
 
 [fase.2]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 2 de la semilla."
 
 [fase.3]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 3 de la semilla."
 
 [fase.4]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 4 de la semilla."
 
 [fase.5]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 5 de la semilla."
 
 [fase.6]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 6 de la semilla."
 
 [fase.7]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 7 de la semilla."
 
 [fase.8]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Datos sintéticos de la demo del H1 (T-20): fase 8 de la semilla."

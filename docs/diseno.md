@@ -1,32 +1,34 @@
 # menairos-demo-h1 — diseño
 
-> **Estado:** borrador (2026-12-14). Lo escribe `/crear-spec` (fases 4 a 6); los encabezados son
-> fijos.
+> **Estado:** v1 (2026-12-14). Datos sintéticos de la demo del hito 1 de Menairos.
 
 ## Arquitectura
 
-<!-- Las piezas del sistema y cómo se relacionan; un diagrama si ayuda. -->
+Un paquete de Python, `menairos_demo_h1`, con un módulo por función.
 
 ## Componentes
 
-<!-- Un apartado por componente: qué hace, qué expone y de qué depende. -->
+- **`saludo`:** `saludar(nombre)`.
+- **`codigo`:** `es_codigo_valido(codigo)`.
+- **`redondeo`:** `redondear(valor)`.
+- **`resumen`:** `resumen(valores)`, que usa `redondear`.
 
 ## Datos
 
-<!-- Qué datos se guardan, dónde y con qué formato. -->
+No guarda datos: todo son funciones puras sobre texto y números.
 
 ## Stack
 
-<!-- Lenguaje, herramientas y plantillas de stack; la decisión va también en un ADR de tipo stack. -->
+Python con uv, de la plantilla `python-uv` (ADR 0001).
 
 ## Entornos
 
-<!-- Dónde se desarrolla, se prueba y se ejecuta. -->
+Se desarrolla y se prueba en GitHub Actions, en modo automático.
 
 ## Coste
 
-<!-- Lo que cuesta construirlo y mantenerlo. -->
+Solo las sesiones de Claude del mini-hito, dentro del tope diario.
 
 ## Riesgos
 
-<!-- Cada riesgo, su probabilidad, su impacto y qué se hace si ocurre. -->
+- **Una sesión se corta:** probabilidad media, impacto bajo; la política de intentos la relanza.

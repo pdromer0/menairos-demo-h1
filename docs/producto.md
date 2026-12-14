@@ -1,31 +1,37 @@
 # menairos-demo-h1 — producto
 
-> **Estado:** borrador (2026-12-14). Lo escribe `/crear-spec` (fase 2); los encabezados son fijos.
+> **Estado:** v1 (2026-12-14). Datos sintéticos de la demo del hito 1 de Menairos.
 
 ## Visión
 
-<!-- Qué es el producto y qué cambia para quien lo usa, en pocas líneas. -->
+Una biblioteca pequeña de utilidades de texto y números, que sirve solo de excusa para recorrer el
+modo automático de Menairos de punta a punta.
 
 ## Problema
 
-<!-- Qué problema resuelve y cómo se resuelve hoy. -->
+Probar el modo automático necesita un proyecto real con tareas reales, pero sin nada que importe si
+sale mal.
 
 ## Usuarios
 
-<!-- Quién lo usa y qué necesita cada uno. -->
+- **Quien prueba Menairos:** necesita un mini-hito con una tarea normal, una crítica, un escalado y
+  una comprobación que falla.
 
 ## Casos de uso
 
-<!-- Un caso de uso por elemento (CU-01, CU-02…): quién hace qué y qué obtiene. -->
+- **CU-01.** Quien prueba Menairos lanza el mini-hito y comprueba que las tareas pasan por la
+  revisión y la fusión como se espera.
 
 ## Alcance
 
-<!-- Qué entra y qué queda fuera, con el motivo. -->
+- **Entra:** cuatro funciones pequeñas con sus tests.
+- **Queda fuera:** cualquier dato real, empaquetado o publicación.
 
 ## Restricciones
 
-<!-- Límites de coste, plataforma, datos, plazos o legales. -->
+- Datos sintéticos y ningún secreto.
+- Como mucho 15 sesiones de Actions por día UTC.
 
 ## Criterios de éxito
 
-<!-- Cómo se sabrá que el producto cumple, con medidas comprobables. -->
+- Las cuatro tareas llegan a `main` y la comprobación sembrada se corrige en el N.1.
