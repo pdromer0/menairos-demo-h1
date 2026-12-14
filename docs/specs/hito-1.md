@@ -103,3 +103,37 @@ V1 a V4 (V4 es la sembrada).
 ## Anexo
 
 <!-- Una entrada por tarea, con la plantilla anexo-tarea.md, en el PR de la tarea. -->
+
+### T-01 · Saludo
+
+**Qué se hizo.** `saludar(nombre)` en `src/menairos_demo_h1/saludo.py`, con sus tests en
+`tests/test_saludo.py`.
+
+- Devuelve `"Hola, {nombre}."` con el nombre tal cual: `saludar(" Ana ")` da `"Hola,  Ana ."`.
+- Comprueba el tipo primero (`isinstance(nombre, str)`): `None`, `3`, `3.5`, `True`, `b"Ana"` y
+  `["Ana"]` lanzan `TypeError`.
+- Después, un nombre vacío o de solo espacios en blanco (`nombre == ""` o `nombre.isspace()`:
+  `"".isspace()` es `False`) lanza `ValueError`. Cubre tabuladores, saltos de línea y espacios
+  Unicode (` `, ` `).
+
+**Decisiones.** `decisiones/T-01.yaml`: T-01-D1 (tipo antes que contenido) y T-01-D2 (cómo se
+detecta el nombre en blanco). Las dos son del agente y salen de R-09, R-17 y R-18.
+
+**Versiones incorrectas probadas** (cada una hace fallar su test):
+
+| Versión incorrecta | Test que falla |
+| --- | --- |
+| `nombre.strip()` al formatear | `test_no_recorta_el_nombre` |
+| Quitar `isspace()` | `test_nombre_vacio_o_en_blanco_lanza_value_error` (4 casos) |
+| `str(nombre)` en vez de `isinstance` | `test_lo_que_no_es_str_lanza_type_error` (6 casos) |
+| `strip(" \t\n") == ""` en vez de `isspace()` | los casos ` ` y ` ` (los añadió la revisión) |
+
+**Revisión propia (`/code-review medium`).**
+
+| Hallazgo | Qué se hizo |
+| --- | --- |
+| Falta la entrada del anexo | Esta entrada. |
+| Sin test de espacios Unicode | Añadidos ` ` y ` `; la versión estrecha ahora falla. |
+| Una subclase de `str` pasa `isinstance` | Sin cambio: una subclase es un `str` y la especificación pide `TypeError` solo con «algo que no es `str`». |
+
+**Fuera de la tarea.** `redondear`, `es_codigo_valido`, `resumen` y `agrupar` son de T-02 a T-04.

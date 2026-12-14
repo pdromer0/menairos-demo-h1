@@ -1,0 +1,20 @@
+tarea: T-01
+decisiones:
+  - id: T-01-D1
+    decision: "El tipo se comprueba antes que el contenido, con isinstance(nombre, str); bool y bytes dan TypeError."
+    decidido_por: agente
+    motivo: "La especificación pide TypeError con algo que no es str (R-09 y R-18) y ValueError solo para un str vacío o en blanco; comprobar el tipo primero evita que isspace() falle con un AttributeError."
+    alternativas:
+      - "Convertir con str(nombre): descartada, aceptaría None y 3."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Lo fija la especificación (hito-1.md#saludo y R-09/R-18); no hay nada que decidir fuera de ella."
+  - id: T-01-D2
+    decision: "Un nombre vacío o en blanco es nombre == '' o nombre.isspace(), porque ''.isspace() es False."
+    decidido_por: agente
+    motivo: "R-17 define «solo espacios» como str.isspace(), que cubre tabuladores y saltos de línea; la cadena vacía hay que comprobarla aparte."
+    alternativas:
+      - "not nombre.strip(): descartada, la especificación nombra str.isspace()."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "R-17 de la especificación lo fija."
