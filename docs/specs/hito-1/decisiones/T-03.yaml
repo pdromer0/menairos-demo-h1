@@ -1,0 +1,32 @@
+tarea: T-03
+decisiones:
+  - id: T-03-D1
+    decision: "Los valores justo en medio se redondean hacia el par (Modo de redondeo: hacia el par): 2,5 → 2, 3,5 → 4, -0,5 → 0, -2,5 → -2."
+    decidido_por: pedro
+    respuesta: "https://github.com/pdromer0/menairos-demo-h1/issues/4#issuecomment-7714032388"
+    motivo: "Respuesta de Pedro al escalado"
+    alternativas:
+      - "Hacia +∞: 2,5 → 3, -0,5 → 0, -2,5 → -2."
+      - "Alejándose de cero: 2,5 → 3, -0,5 → -1, -2,5 → -3."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D2
+    decision: "El tipo se comprueba antes que el valor: bool (que es subclase de int) y todo lo que no sea int ni float lanza TypeError; después, solo para un float, math.isfinite decide el ValueError de nan e inf."
+    decidido_por: agente
+    motivo: "La especificación y R-10 y R-18 piden TypeError con otro tipo, también bool, y ValueError con nan o inf. isinstance(True, int) es True, así que bool se rechaza antes. math.isfinite se aplica solo a float porque con un int enorme (10**400) lanza OverflowError."
+    alternativas:
+      - "math.isfinite(valor) sobre cualquier valor: descartada, un int mayor que un float lanza OverflowError en vez de devolverse."
+      - "Dejar que round() lance con nan e inf: descartada, con inf lanza OverflowError, no ValueError."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Es cómo se implementa lo que la especificación ya define (R-10, R-18); no cambia qué entradas son válidas."
+  - id: T-03-D3
+    decision: "El redondeo lo hace round(valor) sin ndigits, que redondea hacia el par y devuelve un int, en vez de una implementación propia con floor o con divmod."
+    decidido_por: agente
+    motivo: "Es el modo que eligió Pedro (T-03-D1) y round() con un float exacto lo cumple sin pérdidas de precisión; con un int devuelve el mismo int, también uno que no cabe en un float. Una implementación propia con floor(x + 0,5) da hacia +∞ y fallaría los casos 2,5 y 0,5."
+    alternativas:
+      - "math.floor(valor + 0.5): descartada, es el modo hacia +∞ y convierte los int enormes a float."
+      - "Decimal con ROUND_HALF_EVEN: descartada, añade complejidad sin cambiar el resultado."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Implementa la decisión de Pedro (T-03-D1) con la función estándar que ya la cumple."
