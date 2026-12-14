@@ -13,7 +13,7 @@ def test_no_recorta_el_nombre() -> None:
     assert saludar(" Ana ") == "Hola,  Ana ."
 
 
-@pytest.mark.parametrize("nombre", ["", "   ", "\t", "\n", " \t\n "])
+@pytest.mark.parametrize("nombre", ["", "   ", "\t", "\n", " \t\n ", " ", " "])
 def test_nombre_vacio_o_en_blanco_lanza_value_error(nombre: str) -> None:
     with pytest.raises(ValueError):
         saludar(nombre)
