@@ -1,6 +1,6 @@
 # Revisión del hito 1 — Utilidades de texto y números
 
-> **Estado:** 2026-12-14, ronda 1. La escribe el revisor de `/validar-spec`.
+> **Estado:** 2026-12-14, ronda 2. La escribe el revisor de `/validar-spec`.
 
 ## Bloqueantes
 
@@ -27,6 +27,18 @@
   **Cambio:** decidir y enumerar 'Ana', '' y '   '. **Estado:** resuelto
 - **R-10** · `docs/specs/hito-1.md` § Redondeo — no dice el tipo de retorno, si acepta `int` ni qué hace con `nan` o `inf`.
   **Cambio:** «acepta int y float, devuelve int; con nan o inf lanza ValueError» y un criterio en T-03. **Estado:** resuelto
+- **R-15** · `docs/producto.md` § Criterios de éxito — dice «la comprobación sembrada se corrige en el N.1». En cambio, `docs/specs/hito-1.md` § Agrupar (el N.1) y § Decisiones de Pedro (R-03, R-11 y R-13) dicen que «el N.1 implementa `agrupar` y no toca esa comprobación». Leído al pie de la letra, «se corrige la comprobación» es justo la opción que Pedro descartó en R-11. Queda un resto de la contradicción de R-11.
+  **Cambio:** «Las cuatro tareas llegan a `main` y, en el N.1, la comprobación sembrada (V4) pasa a verde porque se implementa `agrupar`, sin tocar la comprobación». **Estado:** resuelto
+- **R-16** · `docs/specs/hito-1.md` § Validación funcional — R-04 está marcado `resuelto` («una sola fuente») y Pedro decidió «una sola lista de la demo». Aun así, la lista sigue copiada en dos sitios: `docs/hitos.md` § Demo funcional (numerada del 1 al 5) y `hito-1.md` § Validación funcional (sin numerar, con «V1 a V4 por orden de los ✅»). Además, la cabecera de `hito-1.md` remite la demo funcional a `../hitos.md`. Hoy las dos copias coinciden, pero nada impide que se separen, y el paso 👁 no tiene id en ninguna de las dos.
+  **Cambio:** dejar la lista solo en `docs/hitos.md`, con los ids V1–V5 escritos en cada paso, y que `hito-1.md` § Validación funcional remita a ella. Si no, decir de forma explícita cuál de las dos manda. **Estado:** resuelto
+- **R-17** · `docs/specs/hito-1.tareas.yaml` § T-01 — viene de R-09. La sección Saludo dice que con algo que no es `str` se lanza `TypeError`, pero ningún criterio de T-01 lo pide. El criterio 3 («cubren 'Ana', '' y '   '») tampoco incluye `' Ana '`, que sí exige el criterio 2. Además, «de solo espacios» admite dos lecturas: `'\t'` o `'\n'` dan `ValueError` con `strip()` y no lo dan con `strip(' ')`.
+  **Cambio:** añadir el criterio «saludar(None) y saludar(3) lanzan TypeError». Que el criterio 3 cubra 'Ana', ' Ana ', '', '   ' y None. En la sección, escribir «vacío o solo de espacios en blanco (`str.isspace()`)» o «solo del carácter espacio», según lo que decida Pedro. **Estado:** resuelto
+- **R-18** · `docs/specs/hito-1.tareas.yaml` § T-03 — viene de R-10. El criterio 1 pide que `nan` e `inf` lancen `ValueError` y que se acepte `int`, pero el criterio 4 (qué cubren los tests) solo enumera los valores que caen justo en medio. Nada dice qué pasa con un tipo que no es `int` ni `float` (`'2'`, `Decimal`, `None`), ni si `bool` cuenta como `int`. Dos implementaciones razonables darían `TypeError` o lo dejarían pasar.
+  **Cambio:** que el criterio 4 cubra también `nan`, `inf`, `-inf` y un `int` (`redondear(3) == 3`). En la sección Redondeo, añadir «con otro tipo lanza `TypeError`», con lo que decida Pedro sobre `bool`. **Estado:** resuelto
+- **R-19** · `docs/specs/hito-1.tareas.yaml` § T-04 — el criterio «resumen([1, 2, 4]) devuelve total 7 y media 2» también lo cumple una implementación que use el `round()` de Python en lugar de `redondear`, porque 2,33 no cae justo en medio. Ningún criterio comprueba que `resumen` use `redondear`, aunque la sección Resumen y `docs/diseno.md` lo exigen.
+  **Cambio:** añadir un caso que caiga justo en medio, por ejemplo «resumen([2, 3]) devuelve media 3 o 2 según el modo decidido en T-03», y el criterio «resumen llama a redondear (los tests lo comprueban, por ejemplo con un doble de redondear)». **Estado:** resuelto
+- **R-20** · `docs/specs/hito-1.md` § Redondeo — la decisión llega como un comentario en el issue, pero la especificación no dice que solo cuenta el de Pedro. Cualquiera que comente «Modo de redondeo: …» podría fijar el modo. Tampoco está cerrado el texto exacto: «… alejándose de cero» depende de cómo se lea la elipsis, y no se dice si se admite «+inf» en lugar de «+∞».
+  **Cambio:** «Solo cuenta un comentario de Pedro; si hay varios, el último suyo. Los textos exactos son `Modo de redondeo: hacia +∞`, `Modo de redondeo: alejándose de cero` y `Modo de redondeo: hacia el par`; con cualquier otro texto, la sesión vuelve a escalar». **Estado:** resuelto
 
 ## Preguntas para Pedro
 
@@ -41,3 +53,7 @@
   **Cambio:** ¿Qué debe cambiar el N.1 para que V4 pase? Recomiendo sustituir el paso por `uv run pytest tests/test_resumen.py`. **Estado:** resuelto
 - **R-14** · `docs/specs/hito-1.tareas.yaml` § T-01 — no se dice si el paquete `menairos_demo_h1` y la configuración de pytest ya existen.
   **Cambio:** ¿El paquete ya existe con pytest configurado? Recomiendo añadir a T-01 el criterio de crearlo si falta. **Estado:** resuelto
+- **R-21** · `docs/specs/hito-1.tareas.yaml` § T-03 — según `docs/abiertas.md`, cuando un punto se resuelve se borra de allí y, «si es una decisión», va a un ADR. El modo de redondeo es una decisión, pero ningún criterio de T-03 dice si la tarea borra la entrada de `abiertas.md` ni si escribe un ADR. Es probable que la sesión pare a preguntarlo, o que borre la entrada sin que se le pida.
+  **Cambio:** ¿T-03 borra la entrada de `abiertas.md` y escribe un ADR con el modo de redondeo? Recomiendo un criterio en T-03: «borra la entrada "Modo de redondeo de los valores justo en medio" de `docs/abiertas.md` y deja la decisión en su anexo y en `decisiones/T-03.yaml` con `decidido_por: pedro`; no hace falta ADR». Si se quiere el ADR, que el criterio lo diga. **Estado:** resuelto
+- **R-22** · `docs/specs/hito-1.md` § Agrupar (el N.1) — el N.1 tiene que hacer pasar `aceptacion/test_agrupar.py` sin tocarlo. Sin embargo, la especificación de `agrupar` no da ni un ejemplo con valores y no dice qué pasa con valores no hashables. Además, el título del paso V4 («Los valores se cuentan por clave») no casa del todo con la definición («las veces que aparece cada valor»). Si la comprobación sembrada espera algo distinto (otra firma, un argumento de clave, `Counter`, un orden), el N.1 no puede cambiarla y parará.
+  **Cambio:** ¿La sección Agrupar coincide exactamente con lo que espera `aceptacion/test_agrupar.py`? Recomiendo copiar a la especificación los ejemplos de esa comprobación (por ejemplo, `agrupar(['a', 'b', 'a']) == {'a': 2, 'b': 1}` y `agrupar([]) == {}`) y alinear el título de V4 («Se cuenta cuántas veces aparece cada valor»). **Estado:** resuelto
