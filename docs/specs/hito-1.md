@@ -141,10 +141,10 @@ detecta el nombre en blanco). Las dos son del agente y salen de R-09, R-17 y R-1
 ### T-02 · Código de acceso
 
 **Qué se hizo.** `es_codigo_valido(codigo)` en `src/menairos_demo_h1/codigo.py`, con sus tests en
-`tests/test_codigo.py` (40 casos).
+`tests/test_codigo.py` (43 casos).
 
-- Tipo primero: si no es `str` (`isinstance`) o su tipo real no lo es (`issubclass(type(codigo),
-  str)`, para un `__class__` falso como `Mock(spec=str)`), da `False` sin llegar a `re`.
+- Tipo primero: si su tipo real no es `str` (`issubclass(type(codigo), str)`, que no lanza ni se
+  cree un `__class__` falso como `Mock(spec=str)`), da `False` sin llegar a `isinstance` ni a `re`.
 - Después, `re.fullmatch(r"[A-Z0-9]{8}", codigo)`, sin banderas: rangos ASCII explícitos y
   `fullmatch`, porque `$` casa antes de un `\n` final.
 - Una subclase de `str` se valida por su contenido; `fullmatch` no llama a sus métodos.
@@ -161,10 +161,11 @@ por qué no `isalnum`, `\d`, `\w`, `IGNORECASE` ni `$`). Las dos son del agente 
 | `re.IGNORECASE` | `test_minusculas` (3) y el Kelvin |
 | `[A-Z\d]` | `test_caracteres_no_ascii[٣]` |
 | Sin comprobar el tipo | `test_lo_que_no_es_str_da_false_sin_lanzar` (8) y los 2 que fingen |
-| Solo `isinstance` | `test_lo_que_finge_ser_str_da_false_sin_lanzar` (2) |
+| Solo `isinstance` | `test_lo_que_finge_ser_str_da_false_sin_lanzar` (2) y los 2 que lanzan |
+| `isinstance` antes que `type()` | `test_lo_que_lanza_al_leer_class_da_false_sin_lanzar` (2) |
 | `{7,9}` | `test_longitud_distinta_de_8` (7 y 9) |
 | `\w{8}` con mayúsculas | `test_simbolos[_]` y los no ASCII |
-| Devolver el `Match` | todos los `is True` / `is False` (30) |
+| Devolver el `Match` | los `is True` / `is False` de los `str` |
 | `[0-Z]{8}` | `test_simbolos` con `:` y `@` |
 
 **Revisión del plan (`revisor-plan`, ronda 1).** Sin bloqueantes. Faltaban los símbolos vecinos de
@@ -177,5 +178,12 @@ incorrecta.
 | --- | --- |
 | `isinstance` se cree un `__class__` falso y `re` lanza `TypeError` | `issubclass(type(codigo), str)` además, test con `Mock(spec=str)` y una clase que finge, y la versión incorrecta «solo `isinstance`». |
 | Falta la entrada del anexo | Esta entrada. |
+
+**Ajustes de la revisión (ronda 1).** `isinstance` lee `__class__` y propaga lo que lance, así que
+la función lanzaba con una propiedad `__class__` o un `__getattribute__` que lanzan. Ahora va
+primero `issubclass(type(codigo), str)`, que no lanza, y `isinstance` solo después (43 casos, tres
+nuevos, entre ellos una subclase de `str` cuyo `__class__` lanza, que se sigue validando por su
+contenido). La versión incorrecta «`isinstance` primero» hace fallar los dos casos nuevos que no son
+`str`. T-02-D1 lo recoge.
 
 **Fuera de la tarea.** `redondear`, `resumen` y `agrupar` son de T-03, T-04 y el N.1.

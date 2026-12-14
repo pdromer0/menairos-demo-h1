@@ -1,11 +1,12 @@
 tarea: T-02
 decisiones:
   - id: T-02-D1
-    decision: "El tipo se comprueba antes que el contenido, con isinstance(codigo, str) y issubclass(type(codigo), str): lo que no es str (None, bytes, bytearray, int, float, bool, list, o un objeto que finge serlo con __class__, como Mock(spec=str)) da False sin llegar a re; una subclase de str se valida por su contenido."
+    decision: "El tipo se comprueba antes que el contenido, primero con issubclass(type(codigo), str) y solo después con isinstance(codigo, str): lo que no es str (None, bytes, bytearray, int, float, bool, list, un objeto que finge serlo con __class__, como Mock(spec=str), o uno cuyo __class__ o __getattribute__ lanza) da False sin llegar a isinstance() ni a re; una subclase de str se valida por su contenido."
     decidido_por: agente
-    motivo: "La especificación y R-02 piden False con lo que no es str y que nunca lance; re.fullmatch lanza TypeError con None o bytes. isinstance() se cree un __class__ falso (hallazgo de /code-review), por eso se mira también type(); isinstance() se queda para que pyright estreche el tipo. Una subclase de str es un str, como en T-01-D1, y fullmatch lee su contenido sin llamar a sus métodos sobrescritos."
+    motivo: "La especificación y R-02 piden False con lo que no es str y que nunca lance; re.fullmatch lanza TypeError con None o bytes. isinstance() se cree un __class__ falso (hallazgo de /code-review) y propaga lo que lance al leerlo (hallazgo 1 de la revisión del PR), por eso type(), que no lanza, va primero. isinstance() se queda para que pyright estreche el tipo: con un tipo real que hereda de str da True sin leer __class__. Una subclase de str es un str, como en T-01-D1, y fullmatch lee su contenido sin llamar a sus métodos sobrescritos."
     alternativas:
       - "Solo isinstance(codigo, str): descartada, Mock(spec=str) la pasa y re lanza TypeError."
+      - "isinstance() antes que issubclass(type(...)): descartada, lanza con un objeto cuyo __class__ lanza."
       - "type(codigo) is str: descartada, rechazaría subclases de str, que la especificación no excluye."
       - "try/except alrededor de la validación: descartada, ocultaría errores y no hace falta con el isinstance."
     impacto: bajo
