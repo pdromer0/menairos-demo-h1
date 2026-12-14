@@ -187,3 +187,40 @@ contenido). La versión incorrecta «`isinstance` primero» hace fallar los dos 
 `str`. T-02-D1 lo recoge.
 
 **Fuera de la tarea.** `redondear`, `resumen` y `agrupar` son de T-03, T-04 y el N.1.
+
+### T-03 · Redondeo
+
+**Qué se hizo.** `redondear(valor)` en `src/menairos_demo_h1/redondeo.py`, con sus tests en
+`tests/test_redondeo.py` (36 casos).
+
+- **Modo de los valores justo en medio: hacia el par**, decidido por Pedro en el issue #4
+  («Modo de redondeo: hacia el par», tras el escalado del intento 1): 2,5 → 2, 3,5 → 4,
+  -0,5 → 0, -2,5 → -2. La entrada «Modo de redondeo de los valores justo en medio» ya no está en
+  `docs/abiertas.md`.
+- Tipo primero: `bool` (subclase de `int`) y todo lo que no sea `int` ni `float` lanzan
+  `TypeError`. Después, solo para un `float`, `math.isfinite` da el `ValueError` de `nan` e `inf`.
+- El redondeo es `round(valor)` sin `ndigits`: hacia el par y siempre `int`. Un `int` (también uno
+  mayor que un `float`, como `10**400`) se devuelve igual.
+
+**Decisiones.** `decisiones/T-03.yaml`: T-03-D1 (hacia el par, `decidido_por: pedro`, con la URL de
+su comentario), T-03-D2 (tipo antes que valor y `isfinite` solo con `float`) y T-03-D3 (`round()`
+en vez de una implementación propia). Las dos últimas son del agente y salen de R-10 y R-18.
+
+**Versiones incorrectas probadas** (cada una hace fallar su test):
+
+| Versión incorrecta | Test que falla |
+| --- | --- |
+| Sin rechazar `bool` | `test_otro_tipo_lanza_type_error[True]` y `[False]` |
+| `math.floor(valor + 0.5)` (hacia +∞) | `test_justo_en_medio_va_al_par` (2,5, 0,5, -1,5 y -3,5) |
+| Alejándose de cero | `test_justo_en_medio_va_al_par` (2,5, -0,5, -2,5 y 0,5) |
+| Sin comprobar la finitud | `test_nan_e_infinito_lanzan_value_error[inf]` y `[-inf]` (`round` lanza `OverflowError`) |
+| `math.isfinite` también con `int` | `test_un_int_se_devuelve_igual[10**400]` |
+
+**Revisión propia (`/code-review medium`).**
+
+| Hallazgo | Qué se hizo |
+| --- | --- |
+| Falta la entrada del anexo | Esta entrada. |
+| T-03-D1 se apoya en la URL de un comentario del issue | Sin cambio: la CLI dio ese comentario como la respuesta de Pedro (`pdromer0`, texto exacto) y `menairos decisiones validar T-03 --hito 1` pasa. |
+
+**Fuera de la tarea.** `resumen` y `agrupar` son de T-04 y el N.1.

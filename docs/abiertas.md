@@ -8,7 +8,4 @@
 
 ## Hito 1
 
-### Modo de redondeo de los valores justo en medio
-
-**Justificación:** lo decide Pedro cuando T-03 escale, con un comentario en su issue; se cierra en
-el anexo de T-03, con la decisión «decidida por Pedro».
+Sin puntos abiertos.
