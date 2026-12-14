@@ -1,0 +1,20 @@
+"""Access code validation."""
+
+import re
+
+# Explicit ASCII ranges, no flags: \d, \w, isalnum() or IGNORECASE would accept
+# non-ASCII characters such as "²", "É", "٣" or the Kelvin sign.
+_CODE_PATTERN = re.compile(r"[A-Z0-9]{8}")
+
+
+def es_codigo_valido(codigo: object) -> bool:
+    """Return ``True`` only if ``codigo`` is 8 ASCII characters from ``A-Z``/``0-9``.
+
+    Any other input (empty string, lowercase, symbols, non-ASCII characters, a
+    trailing newline or a value that is not a ``str``) returns ``False``. It never
+    raises.
+    """
+    if not isinstance(codigo, str):
+        return False
+    # fullmatch, not match(...$): "$" also matches before a trailing newline.
+    return _CODE_PATTERN.fullmatch(codigo) is not None
