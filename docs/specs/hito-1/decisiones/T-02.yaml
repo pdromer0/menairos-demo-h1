@@ -1,0 +1,24 @@
+tarea: T-02
+decisiones:
+  - id: T-02-D1
+    decision: "El tipo se comprueba antes que el contenido, primero con issubclass(type(codigo), str) y solo después con isinstance(codigo, str): lo que no es str (None, bytes, bytearray, int, float, bool, list, un objeto que finge serlo con __class__, como Mock(spec=str), o uno cuyo __class__ o __getattribute__ lanza) da False sin llegar a isinstance() ni a re; una subclase de str se valida por su contenido."
+    decidido_por: agente
+    motivo: "La especificación y R-02 piden False con lo que no es str y que nunca lance; re.fullmatch lanza TypeError con None o bytes. isinstance() se cree un __class__ falso (hallazgo de /code-review) y propaga lo que lance al leerlo (hallazgo 1 de la revisión del PR), por eso type(), que no lanza, va primero. isinstance() se queda para que pyright estreche el tipo: con un tipo real que hereda de str da True sin leer __class__. Una subclase de str es un str, como en T-01-D1, y fullmatch lee su contenido sin llamar a sus métodos sobrescritos."
+    alternativas:
+      - "Solo isinstance(codigo, str): descartada, Mock(spec=str) la pasa y re lanza TypeError."
+      - "isinstance() antes que issubclass(type(...)): descartada, lanza con un objeto cuyo __class__ lanza."
+      - "type(codigo) is str: descartada, rechazaría subclases de str, que la especificación no excluye."
+      - "try/except alrededor de la validación: descartada, ocultaría errores y no hace falta con la comprobación de type()."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Lo fija la especificación (hito-1.md#código-de-acceso y R-02) y sigue el precedente de T-01-D1."
+  - id: T-02-D2
+    decision: "La validación es re.fullmatch con el patrón [A-Z0-9]{8}, sin banderas, en vez de isalnum/isupper/isdigit, \\d, \\w, IGNORECASE o match(...$)."
+    decidido_por: agente
+    motivo: "La especificación pide solo ASCII y rechazar un salto de línea final, ² y É. isalnum, isupper e isdigit aceptan Unicode (², É, ٣, Ａ); \\d acepta ٣; IGNORECASE acepta minúsculas y el signo Kelvin; $ casa antes de un \\n final. Cada versión incorrecta hace fallar su test."
+    alternativas:
+      - "len(codigo) == 8 and all(c in ASCII_UPPER_DIGITS for c in codigo): equivalente, descartada porque iterar llama a métodos de una subclase de str y podría lanzar."
+      - "codigo.isascii() and codigo.isalnum() and codigo.isupper(): descartada, isupper() da False con '12345678', que es válido."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Es cómo se implementa lo que la especificación ya define; no cambia qué códigos son válidos."

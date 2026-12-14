@@ -137,3 +137,53 @@ detecta el nombre en blanco). Las dos son del agente y salen de R-09, R-17 y R-1
 | Una subclase de `str` pasa `isinstance` | Sin cambio: una subclase es un `str` y la especificación pide `TypeError` solo con «algo que no es `str`». |
 
 **Fuera de la tarea.** `redondear`, `es_codigo_valido`, `resumen` y `agrupar` son de T-02 a T-04.
+
+### T-02 · Código de acceso
+
+**Qué se hizo.** `es_codigo_valido(codigo)` en `src/menairos_demo_h1/codigo.py`, con sus tests en
+`tests/test_codigo.py` (43 casos).
+
+- Tipo primero: si su tipo real no es `str` (`issubclass(type(codigo), str)`, que no lanza ni se
+  cree un `__class__` falso como `Mock(spec=str)`), da `False` sin llegar a `isinstance` ni a `re`.
+- Después, `re.fullmatch(r"[A-Z0-9]{8}", codigo)`, sin banderas: rangos ASCII explícitos y
+  `fullmatch`, porque `$` casa antes de un `\n` final.
+- Una subclase de `str` se valida por su contenido; `fullmatch` no llama a sus métodos.
+
+**Decisiones.** `decisiones/T-02.yaml`: T-02-D1 (cómo se comprueba el tipo) y T-02-D2 (el patrón y
+por qué no `isalnum`, `\d`, `\w`, `IGNORECASE` ni `$`). Las dos son del agente y salen de R-02.
+
+**Versiones incorrectas probadas** (cada una hace fallar su test):
+
+| Versión incorrecta | Test que falla |
+| --- | --- |
+| `match(r"[A-Z0-9]{8}$")` | `test_espacios_y_saltos_de_linea[AB12CD34\n]` |
+| `len == 8 and isalnum() and == upper()` | `test_caracteres_no_ascii` (`²`, `É`, `٣`, `Ａ`, `K` de Kelvin) |
+| `re.IGNORECASE` | `test_minusculas` (3) y el Kelvin |
+| `[A-Z\d]` | `test_caracteres_no_ascii[٣]` |
+| Sin comprobar el tipo | `test_lo_que_no_es_str_da_false_sin_lanzar` (8), los 2 que fingen y los 2 que lanzan |
+| Solo `isinstance` | `test_lo_que_finge_ser_str_da_false_sin_lanzar` (2) y los 2 que lanzan |
+| `isinstance` antes que `type()` | `test_lo_que_lanza_al_leer_class_da_false_sin_lanzar` (2) |
+| `{7,9}` | `test_longitud_distinta_de_8` (7 y 9) |
+| `\w{8}` con mayúsculas | `test_simbolos[_]` y los no ASCII |
+| Devolver el `Match` | los `is True` / `is False` de los `str` |
+| `[0-Z]{8}` | `test_simbolos` con `:` y `@` |
+
+**Revisión del plan (`revisor-plan`, ronda 1).** Sin bloqueantes. Faltaban los símbolos vecinos de
+los rangos (`/`, `:`, `@`, `[`): `[0-Z]{8}` pasaba todos los casos. Se añadieron, con su versión
+incorrecta.
+
+**Revisión propia (`/code-review high`).**
+
+| Hallazgo | Qué se hizo |
+| --- | --- |
+| `isinstance` se cree un `__class__` falso y `re` lanza `TypeError` | `issubclass(type(codigo), str)` además, test con `Mock(spec=str)` y una clase que finge, y la versión incorrecta «solo `isinstance`». |
+| Falta la entrada del anexo | Esta entrada. |
+
+**Ajustes de la revisión (ronda 1).** `isinstance` lee `__class__` y propaga lo que lance, así que
+la función lanzaba con una propiedad `__class__` o un `__getattribute__` que lanzan. Ahora va
+primero `issubclass(type(codigo), str)`, que no lanza, y `isinstance` solo después (43 casos, tres
+nuevos, entre ellos una subclase de `str` cuyo `__class__` lanza, que se sigue validando por su
+contenido). La versión incorrecta «`isinstance` primero» hace fallar los dos casos nuevos que no son
+`str`. T-02-D1 lo recoge.
+
+**Fuera de la tarea.** `redondear`, `resumen` y `agrupar` son de T-03, T-04 y el N.1.
