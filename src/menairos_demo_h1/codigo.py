@@ -14,7 +14,9 @@ def es_codigo_valido(codigo: object) -> bool:
     trailing newline or a value that is not a ``str``) returns ``False``. It never
     raises.
     """
-    if not isinstance(codigo, str):
+    # isinstance() trusts a spoofed __class__ (e.g. Mock(spec=str)), which would then
+    # make re raise; type() gives the real type. isinstance() stays for type narrowing.
+    if not isinstance(codigo, str) or not issubclass(type(codigo), str):
         return False
     # fullmatch, not match(...$): "$" also matches before a trailing newline.
     return _CODE_PATTERN.fullmatch(codigo) is not None

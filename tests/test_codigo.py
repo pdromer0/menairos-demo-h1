@@ -1,6 +1,7 @@
 """Tests de es_codigo_valido (hito 1, T-02)."""
 
 from collections.abc import Iterator
+from unittest.mock import Mock
 
 import pytest
 
@@ -96,3 +97,19 @@ class _CodigoRaro(str):
 def test_subclase_de_str_se_valida_por_su_contenido() -> None:
     assert es_codigo_valido(_CodigoRaro("AB12CD34")) is True
     assert es_codigo_valido(_CodigoRaro("ab12cd34")) is False
+
+
+class _FingeSerStr:
+    """No es str, pero su __class__ dice que sí: isinstance() se lo cree."""
+
+    @property
+    def __class__(self) -> type:  # type: ignore[override]
+        return str
+
+
+@pytest.mark.parametrize(
+    "codigo", [Mock(spec=str), _FingeSerStr()], ids=["mock", "finge_ser_str"]
+)
+def test_lo_que_finge_ser_str_da_false_sin_lanzar(codigo: object) -> None:
+    assert isinstance(codigo, str)
+    assert es_codigo_valido(codigo) is False
