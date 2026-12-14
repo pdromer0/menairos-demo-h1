@@ -160,7 +160,7 @@ por qué no `isalnum`, `\d`, `\w`, `IGNORECASE` ni `$`). Las dos son del agente 
 | `len == 8 and isalnum() and == upper()` | `test_caracteres_no_ascii` (`²`, `É`, `٣`, `Ａ`, `K` de Kelvin) |
 | `re.IGNORECASE` | `test_minusculas` (3) y el Kelvin |
 | `[A-Z\d]` | `test_caracteres_no_ascii[٣]` |
-| Sin comprobar el tipo | `test_lo_que_no_es_str_da_false_sin_lanzar` (8) y los 2 que fingen |
+| Sin comprobar el tipo | `test_lo_que_no_es_str_da_false_sin_lanzar` (8), los 2 que fingen y los 2 que lanzan |
 | Solo `isinstance` | `test_lo_que_finge_ser_str_da_false_sin_lanzar` (2) y los 2 que lanzan |
 | `isinstance` antes que `type()` | `test_lo_que_lanza_al_leer_class_da_false_sin_lanzar` (2) |
 | `{7,9}` | `test_longitud_distinta_de_8` (7 y 9) |

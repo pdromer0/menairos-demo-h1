@@ -8,7 +8,7 @@ decisiones:
       - "Solo isinstance(codigo, str): descartada, Mock(spec=str) la pasa y re lanza TypeError."
       - "isinstance() antes que issubclass(type(...)): descartada, lanza con un objeto cuyo __class__ lanza."
       - "type(codigo) is str: descartada, rechazaría subclases de str, que la especificación no excluye."
-      - "try/except alrededor de la validación: descartada, ocultaría errores y no hace falta con el isinstance."
+      - "try/except alrededor de la validación: descartada, ocultaría errores y no hace falta con la comprobación de type()."
     impacto: bajo
     reversibilidad: reversible
     por_que_no_escalo: "Lo fija la especificación (hito-1.md#código-de-acceso y R-02) y sigue el precedente de T-01-D1."
