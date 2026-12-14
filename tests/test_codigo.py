@@ -113,3 +113,45 @@ class _FingeSerStr:
 def test_lo_que_finge_ser_str_da_false_sin_lanzar(codigo: object) -> None:
     assert isinstance(codigo, str)
     assert es_codigo_valido(codigo) is False
+
+
+class _ClassLanza:
+    """Leer su __class__ lanza: isinstance() propaga la excepción."""
+
+    @property
+    def __class__(self) -> type:  # type: ignore[override]
+        raise RuntimeError("no se usa")
+
+
+class _AtributosLanzan:
+    """Leer cualquier atributo lanza, también __class__."""
+
+    def __getattribute__(self, name: str) -> object:
+        raise RuntimeError("no se usa")
+
+
+class _SubclaseClassLanza(str):
+    """Subclase de str cuyo __class__ lanza: se valida por su contenido."""
+
+    @property
+    def __class__(self) -> type:  # type: ignore[override]
+        raise RuntimeError("no se usa")
+
+
+# Se pasan las clases y se instancian en el test: pytest lee __class__ al recoger
+# los parámetros y lanzaría antes de llegar al test.
+@pytest.mark.parametrize(
+    "clase",
+    [_ClassLanza, _AtributosLanzan],
+    ids=["class_lanza", "atributos_lanzan"],
+)
+def test_lo_que_lanza_al_leer_class_da_false_sin_lanzar(clase: type) -> None:
+    codigo = clase()
+    with pytest.raises(RuntimeError):
+        isinstance(codigo, str)
+    assert es_codigo_valido(codigo) is False
+
+
+def test_subclase_de_str_con_class_que_lanza_se_valida_por_su_contenido() -> None:
+    assert es_codigo_valido(_SubclaseClassLanza("AB12CD34")) is True
+    assert es_codigo_valido(_SubclaseClassLanza("ab12cd34")) is False
