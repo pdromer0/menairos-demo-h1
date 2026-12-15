@@ -97,7 +97,7 @@ Sin disparo: 11 sesiones de las tareas.
 
 ## Desviaciones y pendientes
 
-Ninguna.
+- El primer «Request changes» de este PR falló: el dispatch lo creaba github-actions[bot] y la sesión lo rechazaba. Se relanzó a mano y se arregló después en Menairos (T-20).
 
 ## Disparadores del método
 
