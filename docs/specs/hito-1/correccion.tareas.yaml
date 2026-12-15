@@ -1,0 +1,14 @@
+hito: 1
+titulo: Hito 1.1 — Corrección
+tareas:
+- id: T-08
+  titulo: Corregir la comprobación V4
+  rama: fix/h1.1-v4
+  area: correccion
+  modo: automatico
+  especificacion:
+  - ../hito-1.md#validación-funcional
+  criterios_aceptacion:
+  - 'La comprobación V4 de la validación funcional del hito 1 pasa: V4: se cuenta
+    cuántas veces aparece cada valor — `uv run pytest aceptacion/test_agrupar.py`'
+  comprobacion: V4
