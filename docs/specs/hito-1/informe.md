@@ -114,10 +114,10 @@ Estado de cada módulo en `menairos.toml` y su disparador escrito. Los disparado
 
 Los propone un script sin modelo. Acepta o rechaza cada uno en tu «Request changes» del PR de cierre (`A1: acepto`, `A2: rechazo`): el que no cites queda rechazado, y los aceptados se escriben en `menairos.toml`.
 
-- `A1` · `guardarrailes.max_turnos.implementacion` = 82 <!-- menairos:ajuste id=A1 clave=guardarrailes.max_turnos.implementacion valor=82 -->
-- `A2` · `guardarrailes.max_turnos.revision` = 15 <!-- menairos:ajuste id=A2 clave=guardarrailes.max_turnos.revision valor=15 -->
-- `A3` · `guardarrailes.timeout_min.implementacion` = 6 <!-- menairos:ajuste id=A3 clave=guardarrailes.timeout_min.implementacion valor=6 -->
-- `A4` · `guardarrailes.timeout_min.revision` = 4 <!-- menairos:ajuste id=A4 clave=guardarrailes.timeout_min.revision valor=4 -->
+- `A1` · `guardarrailes.max_turnos.implementacion` = 82 · aceptado <!-- menairos:ajuste id=A1 clave=guardarrailes.max_turnos.implementacion valor=82 estado=aceptado -->
+- `A2` · `guardarrailes.max_turnos.revision` = 15 · rechazado <!-- menairos:ajuste id=A2 clave=guardarrailes.max_turnos.revision valor=15 estado=rechazado -->
+- `A3` · `guardarrailes.timeout_min.implementacion` = 6 · rechazado <!-- menairos:ajuste id=A3 clave=guardarrailes.timeout_min.implementacion valor=6 estado=rechazado -->
+- `A4` · `guardarrailes.timeout_min.revision` = 4 · rechazado <!-- menairos:ajuste id=A4 clave=guardarrailes.timeout_min.revision valor=4 estado=rechazado -->
 
 ## Lecciones del método
 
