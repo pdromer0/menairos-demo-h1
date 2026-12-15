@@ -4,7 +4,7 @@
 
 Cambia `Versión: pendiente` por la versión que se publica (`X.Y.Z`): la etiqueta y la Release serán `vX.Y.Z`.
 
-Versión: pendiente
+Versión: 0.1.0
 
 ## Decisiones marcadas
 
@@ -24,7 +24,7 @@ Cambia cada `Veredicto: pendiente` por `aceptada`, `corregir` o `elevar-a-adr`.
 > - Hacia +∞: 2,5 → 3, -0,5 → 0, -2,5 → -2.
 > - Alejándose de cero: 2,5 → 3, -0,5 → -1, -2,5 → -3.
 
-Veredicto: pendiente
+Veredicto: aceptada
 
 ## Validación funcional
 
@@ -41,7 +41,7 @@ En el PR de cierre de Actions, marca cada ✅ por su id en tu «Request changes�
 - [ ] ✅ V4: se cuenta cuántas veces aparece cada valor — `uv run pytest aceptacion/test_agrupar.py`
   Comprobación `V4`: falla <!-- menairos:comprobacion id=V4 resultado=falla -->
   No pasa: salió con código 2.
-- [ ] 👁 Tabla de estado: en el issue de seguimiento del hito 1, la tabla tiene T-01 a T-04 fusionadas, cada una con el enlace a su PR.
+- [X] 👁 Tabla de estado: en el issue de seguimiento del hito 1, la tabla tiene T-01 a T-04 fusionadas, cada una con el enlace a su PR.
 
 ## Métricas
 
