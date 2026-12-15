@@ -13,8 +13,14 @@ def resumen(valores: Sequence[int | float]) -> dict[str, int]:
     done with ``round()`` here. An empty sequence gives ``total`` 0 and ``media`` 0
     without calling ``redondear`` (there is no mean to divide).
 
-    Anything ``redondear`` rejects (``nan``, ``inf``, a ``bool`` total...) is raised
-    as it comes.
+    The elements are not checked one by one: ``sum`` adds them (a ``bool`` counts as 0
+    or 1, a ``str`` makes ``sum`` raise ``TypeError``) and only the total and the mean
+    reach ``redondear``, which raises as it comes (``ValueError`` with ``nan`` or
+    ``inf``, also when finite floats add up to ``inf``).
+
+    The mean is a ``float`` division, because ``redondear`` takes only ``int`` and
+    ``float``: with a total beyond 2**53 it is not exact, and beyond about 1.8e308 the
+    division raises ``OverflowError``.
     """
     if len(valores) == 0:
         return {"total": 0, "media": 0}

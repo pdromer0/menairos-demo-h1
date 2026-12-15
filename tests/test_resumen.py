@@ -84,3 +84,19 @@ def test_no_modifica_la_lista() -> None:
 def test_nan_e_infinito_lanzan_value_error(malo: float) -> None:
     with pytest.raises(ValueError):
         resumen([1, malo])
+
+
+def test_inf_menos_inf_da_nan_y_lanza_value_error() -> None:
+    with pytest.raises(ValueError):
+        resumen([math.inf, -math.inf])
+
+
+def test_floats_finitos_que_suman_inf_lanzan_value_error() -> None:
+    with pytest.raises(ValueError):
+        resumen([1e308, 1e308])
+
+
+@pytest.mark.parametrize("malo", ["a", None, [1]])
+def test_un_elemento_que_no_es_numero_lanza_type_error(malo: object) -> None:
+    with pytest.raises(TypeError):
+        resumen([1, malo])  # type: ignore[list-item]

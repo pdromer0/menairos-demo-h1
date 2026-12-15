@@ -224,3 +224,46 @@ en vez de una implementación propia). Las dos últimas son del agente y salen d
 | T-03-D1 se apoya en la URL de un comentario del issue | Sin cambio: la CLI dio ese comentario como la respuesta de Pedro (`pdromer0`, texto exacto) y `menairos decisiones validar T-03 --hito 1` pasa. |
 
 **Fuera de la tarea.** `resumen` y `agrupar` son de T-04 y el N.1.
+
+### T-04 · Resumen
+
+**Qué se hizo.** `resumen(valores)` en `src/menairos_demo_h1/resumen.py`, con sus tests en
+`tests/test_resumen.py` (24 casos).
+
+- `total` es `redondear(sum(valores))` y `media` es `redondear(sum(valores) / len(valores))`. La
+  media sale de la suma sin redondear: con `[1.4, 1.4]` el total es 3 y la media 1, no 2.
+- `redondear` se importa por nombre en `resumen.py`, y los tests la sustituyen con
+  `patch("menairos_demo_h1.resumen.redondear")` para comprobar que se llama con la suma y con la
+  media. Con `round()` el resultado sería el mismo: solo el doble lo distingue.
+- Los valores justo en medio siguen el modo de T-03 (hacia el par): `[2, 3]` da media 2 y `[3, 4]`
+  da media 4.
+- `[]` da `{"total": 0, "media": 0}` sin llamar a `redondear`.
+- `agrupar` no se ha implementado, como pide la tarea.
+
+**Decisiones.** `decisiones/T-04.yaml`: T-04-D1 (delegar el redondeo en `redondear`, con la media
+sobre la suma sin redondear) y T-04-D2 (lista vacía y errores de `redondear` sin capturar). Las dos
+son del agente y salen de la especificación; ninguna es de Pedro.
+
+**Versiones incorrectas probadas** (cada una hace fallar su test):
+
+| Versión incorrecta | Test que falla |
+| --- | --- |
+| `round()` en la media | `test_llama_a_redondear_para_el_total_y_para_la_media` (los demás pasan) |
+| `round()` en el total | `test_llama_a_redondear_para_el_total_y_para_la_media` y `test_nan_e_infinito_lanzan_value_error[inf]` |
+| Media sin redondear | `test_total_y_media_de_1_2_4` y otros nueve |
+| Media con `//` | `test_la_media_justo_en_medio_sube_al_par_superior` y los casos con negativos |
+| Media desde el total ya redondeado | `test_la_media_se_calcula_sobre_el_total_sin_redondear` |
+| Lista vacía sin guarda | `test_lista_vacia_da_cero_y_cero` (`ZeroDivisionError`) |
+
+**Revisión propia (`/code-review medium`).**
+
+| Hallazgo | Qué se hizo |
+| --- | --- |
+| `OverflowError` con un total mayor que 1,8e308 y media inexacta con uno mayor que 2**53 | Sin cambio de código: `redondear` solo acepta `int` y `float`, así que la media pasa por un `float`. Documentado en la docstring y en T-04-D2. |
+| Los elementos no se validan uno a uno (`bool` cuenta como 0 o 1) | Documentado en la docstring y en T-04-D2; test de `TypeError` con `"a"`, `None` y `[1]`. |
+| `[1e308, 1e308]` suma `inf` y lanza `ValueError` | Documentado y con test, junto con `inf + -inf`. |
+| Faltan tests de las rutas de error | Tres tests más (de 19 a 24 casos). |
+| Docstring y decisiones sin commit | Van en el commit de las correcciones. |
+
+**Fuera de la tarea.** `agrupar` queda para el N.1 del hito, que falla a propósito en la
+validación funcional (V4).

@@ -1,0 +1,26 @@
+tarea: T-04
+decisiones:
+  - id: T-04-D1
+    decision: "resumen delega todo el redondeo en redondear, importada por nombre en resumen.py (from menairos_demo_h1.redondeo import redondear): el total sale de redondear(sum(valores)) y la media de redondear(sum(valores) / len(valores)), y la media se calcula sobre la suma sin redondear."
+    decidido_por: agente
+    motivo: "La especificación pide que resumen llame a redondear y no use round(), y el criterio de aceptación exige comprobarlo con un doble. Importar el nombre en resumen.py deja sustituirlo con patch('menairos_demo_h1.resumen.redondear'). Con redondear(7) y round(7) dando lo mismo, solo el doble distingue una llamada de la otra. Dividir la suma ya redondeada daría otra media (con [1.4, 1.4], 3 / 2 = 1,5 va a 2, y la media buena es 1,4, que va a 1). Así, 2,5 sigue el modo de T-03 (hacia el par, T-03-D1): [2, 3] da media 2."
+    alternativas:
+      - "round() en el total o en la media: descartada, la especificación pide llamar a redondear y no habría doble que lo compruebe."
+      - "import menairos_demo_h1.redondeo y llamar a redondeo.redondear: descartada, el patch sobre el nombre de resumen.py es más simple y no toca el módulo de T-03."
+      - "Media calculada con el total ya redondeado: descartada, acumula el error de redondeo."
+      - "Media con división entera (//): descartada, es hacia -∞, no el modo de T-03."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Es cómo se implementa lo que la especificación ya define (hito-1.md#resumen); el modo de los valores justo en medio ya lo decidió Pedro en T-03-D1."
+  - id: T-04-D2
+    decision: "Con una secuencia vacía, resumen devuelve {'total': 0, 'media': 0} sin llamar a redondear; con cualquier otra, lo que redondear rechaza (nan, inf, un total que no es int ni float) se propaga sin capturarlo."
+    decidido_por: agente
+    motivo: "La especificación fija 0 y 0 para la lista vacía y la media de nada no existe: calcularla dividiría por cero. No hace falta redondear un 0 literal. Capturar o convertir los errores de redondear ocultaría el motivo; T-03 ya define su TypeError y su ValueError y la especificación de T-04 no pide otros."
+    alternativas:
+      - "Llamar a redondear(0) con la lista vacía: descartada, la media saldría de una división por cero que habría que evitar igualmente."
+      - "Lanzar ValueError con la lista vacía: descartada, contradice la especificación (devuelve 0 y 0)."
+      - "Validar los elementos en resumen (TypeError con str, bool...): descartada, la especificación no lo pide y duplicaría la validación de T-03. Un bool cuenta como 0 o 1 y un str lo rechaza sum()."
+      - "Calcular la media en aritmética exacta (Fraction o divmod): descartada, redondear solo acepta int y float, así que habría que volver a un float. Queda el límite de la división de floats: con un total mayor que 2**53 no es exacta y con uno mayor que 1,8e308 lanza OverflowError (hallazgo de /code-review, documentado en la docstring)."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "La lista vacía la fija la especificación; el resto no añade comportamiento que la especificación no defina."
