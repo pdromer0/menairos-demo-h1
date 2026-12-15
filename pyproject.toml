@@ -11,6 +11,9 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 timeout = 60
+# importlib: tests/test_agrupar.py y aceptacion/test_agrupar.py comparten nombre y no hay
+# __init__.py; con el modo por defecto pytest no las recoge juntas.
+addopts = ["--import-mode=importlib"]
 markers = [
     "slow: tests lentos, excluibles con -m 'not slow'",
 ]
