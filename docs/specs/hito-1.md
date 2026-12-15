@@ -267,3 +267,41 @@ son del agente y salen de la especificación; ninguna es de Pedro.
 
 **Fuera de la tarea.** `agrupar` queda para el N.1 del hito, que falla a propósito en la
 validación funcional (V4).
+
+### T-08 · Corregir la comprobación V4
+
+**Qué se hizo.** `agrupar(valores)` en `src/menairos_demo_h1/agrupar.py`, con sus tests en
+`tests/test_agrupar.py` (17 casos). `aceptacion/test_agrupar.py` no se ha tocado y ahora pasa (V4).
+
+- Recorre `valores` una vez y cuenta en un `dict` nuevo: `agrupar(["a", "b", "a"])` da
+  `{"a": 2, "b": 1}` y `agrupar([])` da `{}`. Las claves salen por orden de primera aparición.
+- Acepta cualquier iterable (listas, tuplas, generadores; una `str` cuenta sus caracteres).
+- La igualdad es la de las claves de un `dict`: `1`, `1.0` y `True` son el mismo valor. Un valor no
+  hashable, o algo que no es iterable, lanza `TypeError`.
+- `pyproject.toml` fija `--import-mode=importlib`: `tests/test_agrupar.py` y
+  `aceptacion/test_agrupar.py` comparten nombre y no hay `__init__.py`, y sin esto `pytest tests
+  aceptacion` falla con `import file mismatch`.
+
+**Decisiones.** `decisiones/T-08.yaml`: T-08-D1 (iterable y bucle con `dict`), T-08-D2 (igualdad de
+clave y `TypeError` sin capturar) y T-08-D3 (el modo `importlib`). Las tres son del agente y salen
+de la especificación (`#agrupar-el-n1`).
+
+**Versiones incorrectas probadas** (cada una hace fallar su test):
+
+| Versión incorrecta | Test que falla |
+| --- | --- |
+| `recuentos[valor] = 1` (no suma) | `test_cuenta_cuantas_veces_aparece_cada_valor` y otros seis |
+| Clave `str(valor)` | `test_valores_todos_distintos_cuentan_uno`, `test_un_valor_no_hashable_lanza_type_error` (3) y otros tres |
+| Ordenar las claves | `test_las_claves_salen_por_orden_de_primera_aparicion` |
+| Diccionario compartido entre llamadas | `test_cada_llamada_devuelve_un_diccionario_nuevo`, `test_sin_valores_da_un_diccionario_vacio` y otros ocho |
+
+**Revisión propia (`/code-review medium`).**
+
+| Hallazgo | Qué se hizo |
+| --- | --- |
+| Los dos `test_agrupar.py` no se pueden recoger juntos | `--import-mode=importlib` en `pyproject.toml` (T-08-D3); `pytest tests aceptacion` pasa (138). No se pudo renombrar el fichero en esta sesión. |
+| `decisiones/T-08.yaml` sin commit | Va en el commit de las correcciones. |
+| Falta la entrada del anexo | Esta entrada. |
+
+**Fuera de la tarea.** La nota «`agrupar` no se implementa en este hito» de la sección Resumen
+describe T-04 y no se cambia.

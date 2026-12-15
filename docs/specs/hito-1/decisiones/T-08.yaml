@@ -1,0 +1,35 @@
+tarea: T-08
+decisiones:
+  - id: T-08-D1
+    decision: "agrupar acepta cualquier Iterable de hashables, lo recorre una vez con un bucle y un dict (recuentos[valor] = recuentos.get(valor, 0) + 1), y devuelve un dict nuevo con las claves por orden de primera aparición."
+    decidido_por: agente
+    motivo: "La especificación (hito-1.md#agrupar-el-n1) pide un diccionario con las veces que aparece cada valor, con valores hashables. Un Iterable es el tipo más general que cumple eso y deja pasar listas, tuplas y generadores. El bucle con dict no importa nada y conserva el orden de inserción, que es determinista y fácil de comprobar."
+    alternativas:
+      - "dict(collections.Counter(valores)): descartada, da lo mismo pero añade una importación y devuelve un Counter si se olvida el dict(); el bucle es igual de corto."
+      - "Pedir Sequence en vez de Iterable: descartada, impide los generadores sin que la especificación lo pida y haría recorrer dos veces."
+      - "Ordenar las claves: descartada, exigiría que fueran comparables entre sí y la especificación no pide ningún orden."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Es cómo se implementa lo que la especificación ya define (hito-1.md#agrupar-el-n1); no cambia su comportamiento observable."
+  - id: T-08-D2
+    decision: "Los valores se comparan como claves de diccionario: 1, 1.0 y True cuentan como el mismo valor, un valor no hashable lanza TypeError y agrupar no lo captura ni lo convierte."
+    decidido_por: agente
+    motivo: "La especificación dice que los valores son hashables y no define otra igualdad. Usar el dict hace que la igualdad sea la de Python, sin una regla propia que mantener; el TypeError de un valor no hashable (o de algo que no es iterable) es el que ya da Python y dice qué falla."
+    alternativas:
+      - "Distinguir 1, 1.0 y True (clave con su tipo): descartada, contradice la igualdad de dict y la especificación no lo pide."
+      - "Capturar el TypeError y saltar el valor o lanzar otro error: descartada, ocultaría un dato mal formado y la especificación no define ese caso."
+      - "Validar el tipo de la entrada a mano: descartada, duplica lo que ya hace for/dict."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "La especificación limita la entrada a valores hashables; el caso de 1, 1.0 y True es consecuencia directa de la semántica de dict y no cambia lo que la comprobación V4 pide."
+  - id: T-08-D3
+    decision: "Los tests unitarios de agrupar van en tests/test_agrupar.py, aceptacion/test_agrupar.py no se toca y pyproject.toml fija addopts = [\"--import-mode=importlib\"] para que pytest recoja las dos juntas."
+    decidido_por: agente
+    motivo: "La especificación prohíbe tocar la comprobación de aceptación (R-03, R-11 y R-13). tests/test_agrupar.py y aceptacion/test_agrupar.py tienen el mismo nombre de fichero y ni tests/ ni aceptacion/ tienen __init__.py: con el modo de importación por defecto, pytest tests aceptacion falla con import file mismatch. El modo importlib no depende del nombre del fichero y los tests solo importan menairos_demo_h1, así que no cambia cómo corren los de T-01 a T-04 (138 tests pasan juntos)."
+    alternativas:
+      - "Llamar al fichero de tests de otra forma (test_agrupar_recuento.py): descartada, esta sesión no pudo renombrar ni borrar ficheros (mv y rm piden aprobación), y tests/test_<módulo>.py es el nombre que sigue el resto del proyecto. Se puede hacer después sin tocar el código."
+      - "Añadir __init__.py a tests/ y aceptacion/: descartada, cambia cómo se importan los tests ya fusionados de T-01 a T-04."
+      - "Dejarlo sin arreglar, porque N3 solo ejecuta tests/ (testpaths): descartada, cualquier orden que recoja las dos carpetas dejaría V4 sin poder pasar."
+    impacto: bajo
+    reversibilidad: reversible
+    por_que_no_escalo: "Es una opción de pytest en un fichero de configuración, no cambia el comportamiento de agrupar ni de V4, y se revierte quitando una línea."
