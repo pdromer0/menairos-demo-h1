@@ -3,6 +3,7 @@ decisiones:
   - id: T-03-D1
     decision: "Los valores justo en medio se redondean hacia el par (Modo de redondeo: hacia el par): 2,5 → 2, 3,5 → 4, -0,5 → 0, -2,5 → -2."
     decidido_por: pedro
+    revision: aceptada
     respuesta: "https://github.com/pdromer0/menairos-demo-h1/issues/4#issuecomment-7714032388"
     motivo: "Respuesta de Pedro al escalado"
     alternativas:
